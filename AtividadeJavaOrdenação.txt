@@ -1,0 +1,163 @@
+ATIVIDADE JAVA
+
+
+import java.util.Arrays;
+
+public class OrdenacaoCartas {
+
+    // Bubble Sort
+    public static void bubbleSort(int[] array) {
+        int n = array.length;
+        for (int i = 0; i < n - 1; i++) {
+            for (int j = 0; j < n - i - 1; j++) {
+                if (array[j] > array[j + 1]) {
+                    // Troca os elementos
+                    int temp = array[j];
+                    array[j] = array[j + 1];
+                    array[j + 1] = temp;
+                }
+            }
+            System.out.println("Bubble Sort - Passo " + (i + 1) + ": " + Arrays.toString(array));
+        }
+    }
+
+    // Insertion Sort
+    public static void insertionSort(int[] array) {
+        for (int i = 1; i < array.length; i++) {
+            int key = array[i];
+            int j = i - 1;
+            // Move os elementos maiores que `key` uma posição à frente
+            while (j >= 0 && array[j] > key) {
+                array[j + 1] = array[j];
+                j--;
+            }
+            array[j + 1] = key;
+            System.out.println("Insertion Sort - Passo " + i + ": " + Arrays.toString(array));
+        }
+    }
+
+    // Selection Sort
+    public static void selectionSort(int[] array) {
+        for (int i = 0; i < array.length - 1; i++) {
+            int minIndex = i;
+            for (int j = i + 1; j < array.length; j++) {
+                if (array[j] < array[minIndex]) {
+                    minIndex = j;
+                }
+            }
+            // Troca o elemento mínimo encontrado com o primeiro elemento
+            int temp = array[minIndex];
+            array[minIndex] = array[i];
+            array[i] = temp;
+            System.out.println("Selection Sort - Passo " + (i + 1) + ": " + Arrays.toString(array));
+        }
+    }
+
+    // Quick Sort
+    public static void quickSort(int[] array, int inicio, int fim) {
+        if (inicio < fim) {
+            int pivoIndex = particionar(array, inicio, fim);
+            System.out.println("Quick Sort - Pivô: " + array[pivoIndex] + " - " + Arrays.toString(array));
+            quickSort(array, inicio, pivoIndex - 1);
+            quickSort(array, pivoIndex + 1, fim);
+        }
+    }
+
+    private static int particionar(int[] array, int inicio, int fim) {
+        int pivo = array[fim];
+        int i = inicio - 1;
+        for (int j = inicio; j < fim; j++) {
+            if (array[j] <= pivo) {
+                i++;
+                int temp = array[i];
+                array[i] = array[j];
+                array[j] = temp;
+            }
+        }
+        int temp = array[i + 1];
+        array[i + 1] = array[fim];
+        array[fim] = temp;
+        return i + 1;
+    }
+
+    // Método principal para testar os algoritmos
+    public static void main(String[] args) {
+        int[] cartas = {8, 5, 4, 3, 7, 6, 12, 2, 11, 10, 9, 1, 13};
+
+        System.out.println("Array original: " + Arrays.toString(cartas));
+
+        System.out.println("\nBubble Sort:");
+        bubbleSort(cartas.clone());
+
+        System.out.println("\nInsertion Sort:");
+        insertionSort(cartas.clone());
+
+        System.out.println("\nSelection Sort:");
+        selectionSort(cartas.clone());
+
+        System.out.println("\nQuick Sort:");
+        int[] quickSortArray = cartas.clone();
+        quickSort(quickSortArray, 0, quickSortArray.length - 1);
+    }
+}
+
+--------------------------------------------------------------------------------
+Array original: [8, 5, 4, 3, 7, 6, 12, 2, 11, 10, 9, 1, 13]
+
+Bubble Sort:
+
+Bubble Sort - Passo 1: [5, 4, 3, 7, 6, 8, 2, 11, 10, 9, 1, 12, 13]
+Bubble Sort - Passo 2: [4, 3, 5, 6, 7, 2, 8, 10, 9, 1, 11, 12, 13]
+Bubble Sort - Passo 3: [3, 4, 5, 6, 2, 7, 8, 9, 1, 10, 11, 12, 13]
+Bubble Sort - Passo 4: [3, 4, 5, 2, 6, 7, 8, 1, 9, 10, 11, 12, 13]
+Bubble Sort - Passo 5: [3, 4, 2, 5, 6, 7, 1, 8, 9, 10, 11, 12, 13]
+Bubble Sort - Passo 6: [3, 2, 4, 5, 6, 1, 7, 8, 9, 10, 11, 12, 13]
+Bubble Sort - Passo 7: [2, 3, 4, 5, 1, 6, 7, 8, 9, 10, 11, 12, 13]
+Bubble Sort - Passo 8: [2, 3, 4, 1, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+Bubble Sort - Passo 9: [2, 3, 1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+Bubble Sort - Passo 10: [2, 1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+Bubble Sort - Passo 11: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+Bubble Sort - Passo 12: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+
+Insertion Sort:
+
+Insertion Sort - Passo 1: [5, 8, 4, 3, 7, 6, 12, 2, 11, 10, 9, 1, 13]
+Insertion Sort - Passo 2: [4, 5, 8, 3, 7, 6, 12, 2, 11, 10, 9, 1, 13]
+Insertion Sort - Passo 3: [3, 4, 5, 8, 7, 6, 12, 2, 11, 10, 9, 1, 13]
+Insertion Sort - Passo 4: [3, 4, 5, 7, 8, 6, 12, 2, 11, 10, 9, 1, 13]
+Insertion Sort - Passo 5: [3, 4, 5, 6, 7, 8, 12, 2, 11, 10, 9, 1, 13]
+Insertion Sort - Passo 6: [3, 4, 5, 6, 7, 8, 12, 2, 11, 10, 9, 1, 13]
+Insertion Sort - Passo 7: [2, 3, 4, 5, 6, 7, 8, 12, 11, 10, 9, 1, 13]
+Insertion Sort - Passo 8: [2, 3, 4, 5, 6, 7, 8, 11, 12, 10, 9, 1, 13]
+Insertion Sort - Passo 9: [2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 9, 1, 13]
+Insertion Sort - Passo 10: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 1, 13]
+Insertion Sort - Passo 11: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+Insertion Sort - Passo 12: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+
+Selection Sort:
+
+Selection Sort - Passo 1: [1, 5, 4, 3, 7, 6, 12, 2, 11, 10, 9, 8, 13]
+Selection Sort - Passo 2: [1, 2, 4, 3, 7, 6, 12, 5, 11, 10, 9, 8, 13]
+Selection Sort - Passo 3: [1, 2, 3, 4, 7, 6, 12, 5, 11, 10, 9, 8, 13]
+Selection Sort - Passo 4: [1, 2, 3, 4, 7, 6, 12, 5, 11, 10, 9, 8, 13]
+Selection Sort - Passo 5: [1, 2, 3, 4, 5, 6, 12, 7, 11, 10, 9, 8, 13]
+Selection Sort - Passo 6: [1, 2, 3, 4, 5, 6, 12, 7, 11, 10, 9, 8, 13]
+Selection Sort - Passo 7: [1, 2, 3, 4, 5, 6, 7, 12, 11, 10, 9, 8, 13]
+Selection Sort - Passo 8: [1, 2, 3, 4, 5, 6, 7, 8, 11, 10, 9, 12, 13]
+Selection Sort - Passo 9: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+Selection Sort - Passo 10: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+Selection Sort - Passo 11: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+Selection Sort - Passo 12: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+
+Quick Sort:
+
+Quick Sort - Pivô: 13 - [8, 5, 4, 3, 7, 6, 12, 2, 11, 10, 9, 1, 13]
+Quick Sort - Pivô: 1 - [1, 5, 4, 3, 7, 6, 12, 2, 11, 10, 9, 8, 13]
+Quick Sort - Pivô: 8 - [1, 5, 4, 3, 7, 6, 2, 8, 11, 10, 9, 12, 13]
+Quick Sort - Pivô: 2 - [1, 2, 4, 3, 7, 6, 5, 8, 11, 10, 9, 12, 13]
+Quick Sort - Pivô: 5 - [1, 2, 4, 3, 5, 6, 7, 8, 11, 10, 9, 12, 13]
+Quick Sort - Pivô: 3 - [1, 2, 3, 4, 5, 6, 7, 8, 11, 10, 9, 12, 13]
+Quick Sort - Pivô: 7 - [1, 2, 3, 4, 5, 6, 7, 8, 11, 10, 9, 12, 13]
+Quick Sort - Pivô: 12 - [1, 2, 3, 4, 5, 6, 7, 8, 11, 10, 9, 12, 13]
+Quick Sort - Pivô: 9 - [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+Quick Sort - Pivô: 11 - [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
